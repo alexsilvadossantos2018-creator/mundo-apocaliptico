@@ -12,8 +12,9 @@ pixel a pixel pelo `app.js`.
 2. Abra o arquivo `index.html` no navegador (dois cliques).
 3. Aperte **▶ Assistir**. As 4 cenas passam sincronizadas com as legendas,
    nos mesmos tempos da narração do vídeo (2min33s no total).
-4. Opcional: ligue **🔊 Voz do navegador** para ouvir a narração pela voz do
-   próprio navegador (pt-BR, tom grave). Dá para acelerar em 2x/4x.
+4. A narração com a voz grossa (`narracao.mp3`) toca junto ao apertar
+   **▶ Assistir**, sincronizada com cenas e legendas. Dá para desligar no
+   botão de narração e acelerar em 2x/4x.
 
 > Se o navegador bloquear algo ao abrir o arquivo direto, rode um servidorzinho:
 > `python3 -m http.server` nesta pasta e abra `http://localhost:8000`.

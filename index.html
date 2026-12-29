@@ -17,7 +17,7 @@
   </div>
   <div class="controls">
     <button id="playBtn">▶ Assistir</button>
-    <button id="voiceBtn" aria-pressed="false">🔇 Voz do navegador: desligada</button>
+    <button id="voiceBtn" aria-pressed="true">🔊 Narração (voz grossa): ligada</button>
     <select id="speed" aria-label="Velocidade">
       <option value="1">1x</option><option value="2">2x</option><option value="4">4x</option>
     </select>
@@ -25,6 +25,7 @@
   <div class="progress"><div id="bar"></div></div>
   <p id="clock">0:00 / 2:33</p>
 </main>
+<audio id="narracao" src="narracao.mp3" preload="auto"></audio>
 <script src="app.js"></script>
 </body>
 </html>

@@ -36,7 +36,8 @@ const sub=document.getElementById('subtitle'),label=document.getElementById('sce
 bar=document.getElementById('bar'),clock=document.getElementById('clock'),
 playBtn=document.getElementById('playBtn'),voiceBtn=document.getElementById('voiceBtn'),
 speedSel=document.getElementById('speed');
-let playing=false,t0=0,elapsed=0,lastIdx=-1,voice=false;
+let playing=false,t0=0,elapsed=0,lastIdx=-1,voice=true;
+const audio=document.getElementById('narracao');
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 clock.textContent=`0:00 / ${fmt(TOTAL)}`;
 
@@ -139,30 +140,37 @@ function draw(t,scene,idx){
 
 // ---------- reprodução sincronizada ----------
 function idxAt(sec){let a=0;for(let i=0;i<FRASES.length;i++){a+=FRASES[i][1];if(sec<a)return i}return FRASES.length-1}
-function speak(text){if(!voice||!('speechSynthesis' in window))return;
+function speak(text){if(!voice||!audio.error||!('speechSynthesis' in window))return; // fallback só se narracao.mp3 falhar
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
  u.lang='pt-BR';u.pitch=.55;u.rate=1.02;
  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('pt'));
  if(v)u.voice=v;speechSynthesis.speak(u)}
 function frame(now){
- if(playing)elapsed=Math.min(TOTAL,(now-t0)/1000*Number(speedSel.value)+elapsed0);
+ if(playing)elapsed=voice?Math.min(TOTAL,audio.currentTime):Math.min(TOTAL,(now-t0)/1000*Number(speedSel.value)+elapsed0);
  const idx=idxAt(elapsed),f=FRASES[idx];
  if(idx!==lastIdx){lastIdx=idx;sub.textContent=f[0];label.textContent=CENAS[f[2]];
   if(playing)speak(f[0])}
  bar.style.width=(elapsed/TOTAL*100)+'%';
  clock.textContent=`${fmt(elapsed)} / ${fmt(TOTAL)}`;
  draw(now,f[2],idx);
- if(elapsed>=TOTAL&&playing){playing=false;playBtn.textContent='↻ Assistir de novo';elapsed=0;lastIdx=-1}
+ if(elapsed>=TOTAL&&playing){playing=false;audio.pause();audio.currentTime=0;playBtn.textContent='↻ Assistir de novo';elapsed=0;elapsed0=0;lastIdx=-1}
  requestAnimationFrame(frame);
 }
 let elapsed0=0;
 playBtn.onclick=()=>{
- if(playing){playing=false;elapsed0=elapsed;playBtn.textContent='▶ Continuar';
+ if(playing){playing=false;elapsed0=elapsed;audio.pause();playBtn.textContent='▶ Continuar';
   if('speechSynthesis' in window)speechSynthesis.cancel()}
  else{playing=true;elapsed0=elapsed;t0=performance.now();lastIdx=-1;
+  audio.playbackRate=Number(speedSel.value);
+  if(voice){audio.currentTime=elapsed;audio.play().catch(()=>{})}
   playBtn.textContent='⏸ Pausar'}};
+speedSel.onchange=()=>{audio.playbackRate=Number(speedSel.value);
+ if(playing&&!voice){elapsed0=elapsed;t0=performance.now()}};
 voiceBtn.onclick=()=>{voice=!voice;
- voiceBtn.textContent=voice?'🔊 Voz do navegador: ligada':'🔇 Voz do navegador: desligada';
+ voiceBtn.textContent=voice?'🔊 Narração (voz grossa): ligada':'🔇 Narração (voz grossa): desligada';
  voiceBtn.setAttribute('aria-pressed',voice);
- if(!voice&&'speechSynthesis' in window)speechSynthesis.cancel();lastIdx=-1};
+ if(voice&&playing){audio.currentTime=elapsed;audio.play().catch(()=>{})}
+ if(!voice){audio.pause();elapsed0=elapsed;t0=performance.now();
+  if('speechSynthesis' in window)speechSynthesis.cancel()}
+ lastIdx=-1};
 requestAnimationFrame(frame);
