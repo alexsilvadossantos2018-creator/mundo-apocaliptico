@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo Apocalíptico — Episódio 1: O Silêncio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <h1>MUNDO APOCALÍPTICO</h1>
+  <p class="sub">Episódio 1 — O Silêncio · pixel art em código</p>
+  <div class="phone">
+    <canvas id="screen" width="270" height="480"></canvas>
+    <div id="sceneLabel">Cena 1 · O apagão</div>
+    <div id="subtitle">Às 19h07, o mundo apagou…</div>
+  </div>
+  <div class="controls">
+    <button id="playBtn">▶ Assistir</button>
+    <button id="voiceBtn" aria-pressed="false">🔇 Voz do navegador: desligada</button>
+    <select id="speed" aria-label="Velocidade">
+      <option value="1">1x</option><option value="2">2x</option><option value="4">4x</option>
+    </select>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="clock">0:00 / 2:33</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
